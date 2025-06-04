@@ -52,29 +52,29 @@ export const itineraryData: ItineraryData = {
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Dinner at <a href="https://www.google.com/search?q=Filipa+18+Food+Wine+Art+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Filipa 18 Food Wine Art</a>',
+          title: 'Dinner at Filipa 18 Food Wine Art',
           time: '21:15',
           location: 'ul. św. Filipa 18',
           whyItFits: 'This restaurant is highly praised for its modern Polish cuisine, elegant presentation, and focus on high-quality, seasonal ingredients.',
           ambiance: 'Sophisticated, contemporary, often with an art-gallery feel. Good for a discerning solo diner.',
           recommendedDish: 'Seasonal à la carte options featuring local produce and meats (70-110 PLN / £14-£22)',
-          details: '<strong>Rating:</strong> 4.7-4.8 on Google • <strong>Hours:</strong> Open until 22:00-23:00'
+          details: '<strong>Rating:</strong> 4.7-4.8 on Google • <strong>Hours:</strong> Open until 22:00-23:00 • <a href="https://www.google.com/search?q=Filipa+18+Food+Wine+Art+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         },
         {
           type: 'suggestion',
           emoji: '🍸',
-          title: 'Cocktails at <a href="https://www.google.com/search?q=Mercy+Brown+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Mercy Brown</a>',
+          title: 'Cocktails at Mercy Brown',
           time: '23:00',
           location: 'Straszewskiego 28',
           whyItFits: 'Classic speakeasy with a discreet entrance, offering an intimate and exclusive vibe with "class but also an edge."',
           ambiance: 'Dimly lit, plush seating, sophisticated yet unpretentious. Live jazz or swing on some nights.',
           recommendedDish: 'Creative seasonal concoctions (40-55 PLN / £8-£11)',
-          details: '<strong>Rating:</strong> 4.6-4.8 on Google • <strong>Hours:</strong> Opens at 19:00'
+          details: '<strong>Rating:</strong> 4.6-4.8 on Google • <strong>Hours:</strong> Opens at 19:00 • <a href="https://www.google.com/search?q=Mercy+Brown+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         },
         {
           type: 'image',
-          src: 'https://pixabay.com/get/ge50a508bce5b9f3c6584669848963253ffef9ce85079a02bf1d6c486b123e0eda4fbf983617a5e558084b67774a047562ce661f012e6df49c249deb5f79af6c0_1280.jpg',
-          alt: 'Kraków historic street at night with atmospheric lighting'
+          src: 'https://primetourskrakow.com/wp-content/uploads/2020/07/DOMINIK-NIGHT.jpg',
+          alt: 'Kraków street at night'
         }
       ],
       locations: [
@@ -95,13 +95,13 @@ export const itineraryData: ItineraryData = {
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Lunch at <a href="https://www.google.com/search?q=Baqaro+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Baqaro</a>',
+          title: 'Lunch at Baqaro',
           time: '14:15',
           location: 'Ślusarska 9',
           whyItFits: 'Praised for "elevated pierogi" and modern take on Polish food in stylish settings.',
           ambiance: 'Modern, clean design, comfortable for a sit-down meal.',
           recommendedDish: 'Varied pierogi with duck, lamb, or vegetarian fillings (35-55 PLN / £7-£11)',
-          details: '<strong>Rating:</strong> 4.5-4.7 on Google'
+          details: '<strong>Rating:</strong> 4.5-4.7 on Google • <a href="https://www.google.com/search?q=Baqaro+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         },
         {
           type: 'text',
@@ -109,19 +109,19 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://pixabay.com/get/g9d9c4aace2393c3241c78bc1f6aa3c45c2ce275539cb8f9321768aac759347c15e55a90932603650a5663da5fac30809ace32bca68d2a9ddd877bd374b39fff7_1280.jpg',
-          alt: 'Wawel Castle Renaissance courtyard with arcaded galleries'
+          src: 'https://s.inyourpocket.com/gallery/299657.jpg',
+          alt: 'Wawel Castle Courtyard'
         },
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Dinner at <a href="https://www.google.com/search?q=Starka+Restaurant+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Starka Restaurant & Vodkas</a>',
+          title: 'Dinner at Starka Restaurant & Vodkas',
           time: '20:00',
           location: 'Józefa 14, Kazimierz',
           whyItFits: 'Well-regarded for traditional Polish cuisine, particularly flavoured vodkas and hearty meat dishes.',
           ambiance: 'Rustic charm, often with live folk music, candlelit tables. Can be lively.',
           recommendedDish: 'Duck with cherry sauce, Pork tenderloin in boletus mushroom sauce (60-90 PLN / £12-£18)',
-          details: '<strong>Rating:</strong> 4.5-4.7 on Google • <strong>Booking:</strong> Advisable'
+          details: '<strong>Rating:</strong> 4.5-4.7 on Google • <strong>Booking:</strong> Advisable • <a href="https://www.google.com/search?q=Starka+Restaurant+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         }
       ],
       locations: [
@@ -142,30 +142,30 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-          alt: 'Wieliczka Salt Mine underground chapel with salt sculptures'
+          src: 'https://i.redd.it/qnlga60nz3o41.jpg',
+          alt: 'Wieliczka Salt Mine Chapel'
         },
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Lunch at <a href="https://www.google.com/search?q=Mleczarnia+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Mleczarnia</a>',
+          title: 'Lunch at Mleczarnia',
           time: '13:15',
           location: 'Beera Meiselsa 20, Kazimierz',
           whyItFits: 'Known for its bohemian, vintage atmosphere and lovely courtyard garden.',
           ambiance: 'Eclectic, antique furniture, dimly lit interiors, beautiful leafy courtyard.',
           recommendedDish: 'Simple Polish dishes, sandwiches, salads, cakes (25-45 PLN / £5-£9)',
-          details: '<strong>Rating:</strong> 4.4-4.6 on Google'
+          details: '<strong>Rating:</strong> 4.4-4.6 on Google • <a href="https://www.google.com/search?q=Mleczarnia+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         },
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Dinner at <a href="https://www.google.com/search?q=Miodova+Restaurant+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Miodova Restaurant</a>',
+          title: 'Dinner at Miodova Restaurant',
           time: '20:30',
           location: 'Szeroka 3, Kazimierz',
           whyItFits: 'Modern interpretation of Galician and Jewish cuisine. Michelin Bib Gourmand.',
           ambiance: 'Elegant, sophisticated, but welcoming. Beautiful interior design.',
           recommendedDish: 'Modern gefilte fish, duck breast, or lamb (70-120 PLN / £14-£24)',
-          details: '<strong>Rating:</strong> Michelin Bib Gourmand, 4.6-4.8 on Google • <strong>Reservations:</strong> Essential'
+          details: '<strong>Rating:</strong> Michelin Bib Gourmand, 4.6-4.8 on Google • <strong>Reservations:</strong> Essential • <a href="https://www.google.com/search?q=Miodova+Restaurant+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         }
       ],
       locations: [
@@ -184,14 +184,14 @@ export const itineraryData: ItineraryData = {
           type: 'options',
           options: [
             {
-              title: 'Option A: <a href="https://www.google.com/search?q=Nowa+Huta+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Nowa Huta</a> tram + burgers',
+              title: 'Option A: Nowa Huta tram + burgers',
               description: 'Fascinating socialist-planned district. Take tram 4, 10, or 22 for 25-30 minutes. Walk around Plac Centralny and Aleja Róż.',
-              details: '<strong>Lunch:</strong> <a href="https://www.google.com/search?q=Browar+Górniczo-Hutniczy+Nowa+Huta" class="text-sienna hover:text-sienna-dark hover:underline">Browar Górniczo‑Hutniczy</a> - Microbrewery with craft beer and hearty burgers (40-55 PLN / £8-£11)'
+              details: '<strong>Lunch:</strong> Browar Górniczo‑Hutniczy - Microbrewery with craft beer and hearty burgers (40-55 PLN / £8-£11) • <a href="https://www.google.com/search?q=Nowa+Huta+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search Nowa Huta</a> | <a href="https://www.google.com/search?q=Browar+Górniczo-Hutniczy+Nowa+Huta" class="text-sienna hover:text-sienna-dark hover:underline">Search Restaurant</a>'
             },
             {
-              title: 'Option B: <a href="https://www.google.com/search?q=Auschwitz-Birkenau+Memorial" class="text-sienna hover:text-sienna-dark hover:underline">Auschwitz-Birkenau Memorial</a>',
+              title: 'Option B: Auschwitz-Birkenau Memorial',
               description: 'Deeply moving and important historical site. Pre-booking a tour with transport is essential.',
-              details: '<strong>Time:</strong> 08:10–15:30 • <strong>Price:</strong> 200-250 PLN (£40-£50) including transport'
+              details: '<strong>Time:</strong> 08:10–15:30 • <strong>Price:</strong> 200-250 PLN (£40-£50) including transport • <a href="https://www.google.com/search?q=Auschwitz-Birkenau+Memorial" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
             }
           ]
         },

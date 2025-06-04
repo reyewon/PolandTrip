@@ -30,8 +30,8 @@ export default function Itinerary() {
       {/* Hero Banner */}
       <div className="relative h-96 overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=800" 
-          alt="Kraków Main Square with historic architecture" 
+          src="https://th.bing.com/th/id/R.c5faf32a80d29a8cca76d0cd036ae9a1?rik=c6ZVtZG0uinWpA&pid=ImgRaw&r=0" 
+          alt="Banner image of Kraków Main Square" 
           className="w-full h-full object-cover" 
         />
         <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
