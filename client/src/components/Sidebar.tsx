@@ -1,20 +1,15 @@
+import WeatherWidget from "./WeatherWidget";
+
 export default function Sidebar() {
   return (
     <aside id="info" className="lg:col-span-1 no-print">
       <div className="sticky top-32 space-y-6">
         <div className="bg-warm-grey border border-gray-200 rounded-lg p-6">
-          <h3 className="font-playfair text-xl font-semibold mb-4 text-gray-900">🌤️ Weather in September</h3>
-          <div className="space-y-3 text-sm">
-            <div>
-              <p className="font-semibold text-gray-700">Kraków</p>
-              <p className="text-gray-600">High: 19°C (66°F) • Low: 9°C (48°F)</p>
-              <p className="text-gray-600">Partly cloudy, occasional rain</p>
-            </div>
-            <div>
-              <p className="font-semibold text-gray-700">Wrocław</p>
-              <p className="text-gray-600">High: 18°C (64°F) • Low: 8°C (46°F)</p>
-              <p className="text-gray-600">Cool and comfortable</p>
-            </div>
+          <h3 className="font-playfair text-xl font-semibold mb-4 text-gray-900">🌤️ Current Weather</h3>
+          <div className="space-y-4 text-sm">
+            <WeatherWidget city="Kraków" lat={50.0647} lng={19.9450} />
+            <hr className="border-gray-300" />
+            <WeatherWidget city="Wrocław" lat={51.1079} lng={17.0385} />
           </div>
         </div>
 

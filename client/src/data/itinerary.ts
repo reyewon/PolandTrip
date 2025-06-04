@@ -197,19 +197,19 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://pixabay.com/get/gdd433c8bb0cbe28e2b1c7752ac607ef976359a5ee292f22aa451b8980907f2a3eeacd75cdb23c9f13816d8af4fa290371f009c36e52918cc322f284f9411abf2_1280.jpg',
+          src: 'https://cdn.britannica.com/35/147835-050-F63661FC/entrance-gates-concentration-camp-Auschwitz-Krakow-Poland.jpg',
           alt: 'Auschwitz memorial entrance gates - historical remembrance site'
         },
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Dinner at <a href="https://www.google.com/search?q=Karakter+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Karakter</a>',
+          title: 'Dinner at Karakter',
           time: '20:00',
           location: 'Bracka 3-5',
           whyItFits: 'Known for high-quality meat dishes prepared in a modern and refined way. MICHELIN Bib Gourmand.',
           ambiance: 'Modern, slightly edgy, with an open kitchen. Can be buzzy.',
           recommendedDish: 'Steak tartare, various cuts of meat (70-150 PLN / £14-£30)',
-          details: '<strong>Rating:</strong> Michelin Bib Gourmand, 4.6-4.7 on Google • <strong>Reservations:</strong> Highly recommended'
+          details: '<strong>Rating:</strong> Michelin Bib Gourmand, 4.6-4.7 on Google • <strong>Reservations:</strong> Highly recommended • <a href="https://www.google.com/search?q=Karakter+Kraków" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         }
       ],
       locations: [
@@ -230,13 +230,13 @@ export const itineraryData: ItineraryData = {
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Lunch at <a href="https://www.google.com/search?q=Central+Café+Wrocław" class="text-sienna hover:text-sienna-dark hover:underline">Central Café</a>',
+          title: 'Lunch at Central Café',
           time: '14:00',
           location: 'Świętego Antoniego 10',
           whyItFits: 'Very popular café in Wrocław, known for great coffee and modern-meets-vintage décor.',
           ambiance: 'Lively, popular with locals and tourists, comfortable seating.',
           recommendedDish: 'Bagels, smoothie bowls, or specialty coffees (30-50 PLN / £6-£10)',
-          details: '<strong>Rating:</strong> 4.5-4.7 on Google'
+          details: '<strong>Rating:</strong> 4.5-4.7 on Google • <a href="https://www.google.com/search?q=Central+Café+Wrocław" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         },
         {
           type: 'text',
@@ -244,19 +244,19 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://pixabay.com/get/ga5e5ea5b0a5f54fa2574a6b34e75d50061ab5d42ae5667a6a2f0854c150989c7a917db34953c5d413052d5f44c7deb72_1280.jpg',
-          alt: 'Wrocław Cathedral Island at sunset with historic spires and bridge'
+          src: 'https://thumbs.dreamstime.com/b/cathedral-island-ostrow-tumski-wroclaw-poland-view-odra-river-beautiful-sunset-190137790.jpg',
+          alt: 'Ostrów Tumski at dusk'
         },
         {
           type: 'suggestion',
           emoji: '🍽️',
-          title: 'Dinner at <a href="https://www.google.com/search?q=Bernard+Pub+Restaurant+Wrocław" class="text-sienna hover:text-sienna-dark hover:underline">Bernard Pub & Restaurant</a>',
+          title: 'Dinner at Bernard Pub & Restaurant',
           time: '20:00',
           location: 'Rynek 35',
           whyItFits: 'Located right on Main Market Square, Czech-style pub with hearty food and Bernard beers.',
           ambiance: 'Traditional pub/restaurant feel, can be busy and atmospheric.',
           recommendedDish: 'Goulash, schnitzel, and Bernard beers (50-80 PLN / £10-£16)',
-          details: '<strong>Rating:</strong> 4.3-4.5 on Google'
+          details: '<strong>Rating:</strong> 4.3-4.5 on Google • <a href="https://www.google.com/search?q=Bernard+Pub+Restaurant+Wrocław" class="text-sienna hover:text-sienna-dark hover:underline">Search on Google</a>'
         }
       ],
       locations: [
@@ -277,8 +277,8 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-          alt: 'Colorful street art murals in Nadodrze district of Wrocław'
+          src: 'https://isba.me/wp-content/uploads/2023/04/Murale-Nadodrze-18.jpg',
+          alt: 'Nadodrze street art'
         },
         {
           type: 'text',
@@ -309,8 +309,8 @@ export const itineraryData: ItineraryData = {
         },
         {
           type: 'image',
-          src: 'https://pixabay.com/get/g22fcf74a409443c3ff1be61b8253011731853e6f6b064ccaf77d4454c1150043a13df525089686e3e38382356dd2f08693c9fffdd05fb60574d80bfa0ffee676_1280.jpg',
-          alt: 'Famous bronze gnome statue on cobblestone street in Wrocław'
+          src: 'https://api.culture.pl/sites/default/files/styles/1920_auto/public/2019-05/krasnale_wroclaw_fot_mieczyslaw_michalak_ag_img_9183.jpg?itok=FYB8Ytg8',
+          alt: 'Wrocław Gnome'
         },
         {
           type: 'suggestion',
