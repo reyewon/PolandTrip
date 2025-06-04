@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import SuggestionBox from "./SuggestionBox";
 import MapComponent from "./MapComponent";
+import DayForecastWidget from "./DayForecastWidget";
 import { Day } from "@/data/itinerary";
 
 interface DaySectionProps {
@@ -32,6 +33,17 @@ export default function DaySection({ day }: DaySectionProps) {
     return () => observer.disconnect();
   }, []);
 
+  const getCityForDay = (dayId: string) => {
+    // Days 1-4 are in Kraków, Days 5-7 are in Wrocław
+    if (dayId === 'day1' || dayId === 'day2' || dayId === 'day3' || dayId === 'day4') {
+      return { city: 'Kraków', lat: 50.0647, lng: 19.9450 };
+    } else {
+      return { city: 'Wrocław', lat: 51.1079, lng: 17.0385 };
+    }
+  };
+
+  const cityInfo = getCityForDay(day.id);
+
   return (
     <section id={day.id} ref={sectionRef} className="scroll-margin-top-32">
       <div className="border-b-2 border-gray-100 pb-6 mb-8">
@@ -43,6 +55,13 @@ export default function DaySection({ day }: DaySectionProps) {
         </h3>
         <p className="text-gray-600 font-lato">{day.date}</p>
       </div>
+      
+      <DayForecastWidget 
+        city={cityInfo.city}
+        lat={cityInfo.lat}
+        lng={cityInfo.lng}
+        date={day.date}
+      />
       
       <div className="space-y-6">
         {day.activities.map((activity, index) => (

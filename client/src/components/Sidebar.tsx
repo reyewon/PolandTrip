@@ -1,17 +1,7 @@
-import WeatherWidget from "./WeatherWidget";
-
 export default function Sidebar() {
   return (
     <aside id="info" className="lg:col-span-1 no-print">
       <div className="sticky top-32 space-y-6">
-        <div className="bg-warm-grey border border-gray-200 rounded-lg p-6">
-          <h3 className="font-playfair text-xl font-semibold mb-4 text-gray-900">🌤️ Current Weather</h3>
-          <div className="space-y-4 text-sm">
-            <WeatherWidget city="Kraków" lat={50.0647} lng={19.9450} />
-            <hr className="border-gray-300" />
-            <WeatherWidget city="Wrocław" lat={51.1079} lng={17.0385} />
-          </div>
-        </div>
 
         <div className="bg-warm-grey border border-gray-200 rounded-lg p-6">
           <h3 className="font-playfair text-xl font-semibold mb-4 text-gray-900">🎒 Packing Essentials</h3>
