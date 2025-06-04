@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Location } from "@/data/itinerary";
 import { ExternalLink } from "lucide-react";
 
@@ -7,9 +8,36 @@ interface MapComponentProps {
 }
 
 export default function MapComponent({ locations, mapId }: MapComponentProps) {
+  useEffect(() => {
+    // Ensure Leaflet is loaded
+    if (typeof window !== 'undefined' && window.L && locations.length > 0) {
+      const center = locations[0] || { lat: 50.0647, lng: 19.9450 };
+      
+      // Initialize map
+      const map = window.L.map(mapId).setView([center.lat, center.lng], 13);
+      
+      // Add tile layer
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Add markers for each location
+      locations.forEach(location => {
+        window.L.marker([location.lat, location.lng])
+          .addTo(map)
+          .bindPopup(location.name);
+      });
+
+      // Cleanup function
+      return () => {
+        map.remove();
+      };
+    }
+  }, [locations, mapId]);
+
   if (!locations.length) return null;
 
-  // Create a Google Maps URL with all locations
+  // Create a Google Maps URL with all locations for the external link
   const createGoogleMapsUrl = () => {
     if (locations.length === 1) {
       const location = locations[0];
@@ -28,21 +56,9 @@ export default function MapComponent({ locations, mapId }: MapComponentProps) {
     return url;
   };
 
-  const center = locations[0];
-  const googleMapsEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}&q=${center.lat},${center.lng}&zoom=14`;
-
   return (
     <div className="map-container relative">
-      <iframe
-        src={googleMapsEmbedUrl}
-        width="100%"
-        height="200"
-        style={{ border: 0 }}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="rounded-lg"
-      ></iframe>
+      <div id={mapId} className="w-full h-48 rounded-lg"></div>
       
       {/* Open in Google Maps button */}
       <a
