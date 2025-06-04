@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Wrench } from "lucide-react";
+import { isDayPassed } from "@/lib/dateUtils";
 
 interface HeaderProps {
   activeSection: string;
@@ -8,7 +9,18 @@ interface HeaderProps {
 export default function Header({ activeSection }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems = [
+  // Map of day IDs to their dates for filtering
+  const dayDates = {
+    'day1': 'Monday, September 9th',
+    'day2': 'Tuesday, September 10th', 
+    'day3': 'Wednesday, September 11th',
+    'day4': 'Thursday, September 12th',
+    'day5': 'Friday, September 13th',
+    'day6': 'Saturday, September 14th',
+    'day7': 'Sunday, September 15th'
+  };
+
+  const allNavItems = [
     { id: 'day1', label: 'Day 1' },
     { id: 'day2', label: 'Day 2' },
     { id: 'day3', label: 'Day 3' },
@@ -18,6 +30,13 @@ export default function Header({ activeSection }: HeaderProps) {
     { id: 'day7', label: 'Day 7' },
     { id: 'info', label: 'Info' },
   ];
+
+  // Filter out navigation items for days that have passed
+  const navItems = allNavItems.filter(item => {
+    if (item.id === 'info') return true; // Always show info section
+    const dayDate = dayDates[item.id as keyof typeof dayDates];
+    return dayDate ? !isDayPassed(dayDate) : true;
+  });
 
   const handleNavClick = (id: string) => {
     const element = document.getElementById(id);
