@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Calculator, RefreshCw } from "lucide-react";
+import { Calculator, RefreshCw, ArrowLeftRight } from "lucide-react";
 
 interface ExchangeRateData {
   rates: {
@@ -11,6 +11,7 @@ interface ExchangeRateData {
 export default function CurrencyConverter() {
   const [gbpAmount, setGbpAmount] = useState<string>("100");
   const [plnAmount, setPlnAmount] = useState<string>("");
+  const [lastModified, setLastModified] = useState<'gbp' | 'pln'>('gbp');
 
   const { data: exchangeData, isLoading, error } = useQuery({
     queryKey: ['exchange-rate', 'GBP', 'PLN'],
@@ -27,17 +28,38 @@ export default function CurrencyConverter() {
   });
 
   useEffect(() => {
-    if (exchangeData?.rates?.PLN && gbpAmount) {
+    if (exchangeData?.rates?.PLN && gbpAmount && lastModified === 'gbp') {
       const pln = (parseFloat(gbpAmount) * exchangeData.rates.PLN).toFixed(2);
       setPlnAmount(pln);
     }
-  }, [exchangeData, gbpAmount]);
+  }, [exchangeData, gbpAmount, lastModified]);
+
+  useEffect(() => {
+    if (exchangeData?.rates?.PLN && plnAmount && lastModified === 'pln') {
+      const gbp = (parseFloat(plnAmount) / exchangeData.rates.PLN).toFixed(2);
+      setGbpAmount(gbp);
+    }
+  }, [exchangeData, plnAmount, lastModified]);
 
   const handleGbpChange = (value: string) => {
     setGbpAmount(value);
+    setLastModified('gbp');
     if (exchangeData?.rates?.PLN && value) {
       const pln = (parseFloat(value) * exchangeData.rates.PLN).toFixed(2);
       setPlnAmount(pln);
+    } else if (!value) {
+      setPlnAmount('');
+    }
+  };
+
+  const handlePlnChange = (value: string) => {
+    setPlnAmount(value);
+    setLastModified('pln');
+    if (exchangeData?.rates?.PLN && value) {
+      const gbp = (parseFloat(value) / exchangeData.rates.PLN).toFixed(2);
+      setGbpAmount(gbp);
+    } else if (!value) {
+      setGbpAmount('');
     }
   };
 
@@ -64,7 +86,7 @@ export default function CurrencyConverter() {
             <RefreshCw className="w-3 h-3" />
           </div>
           
-          <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-3">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">GBP</label>
               <input
@@ -75,13 +97,18 @@ export default function CurrencyConverter() {
                 placeholder="0.00"
               />
             </div>
+            
+            <div className="flex items-center justify-center">
+              <ArrowLeftRight className="w-4 h-4 text-gray-400" />
+            </div>
+            
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">PLN</label>
               <input
-                type="text"
+                type="number"
                 value={plnAmount}
-                readOnly
-                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm bg-gray-50"
+                onChange={(e) => handlePlnChange(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-sienna"
                 placeholder="0.00"
               />
             </div>

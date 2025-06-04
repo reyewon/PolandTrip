@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Wrench } from "lucide-react";
 
 interface HeaderProps {
   activeSection: string;
@@ -27,6 +27,13 @@ export default function Header({ activeSection }: HeaderProps) {
     setMobileMenuOpen(false);
   };
 
+  const handleToolsClick = () => {
+    const element = document.getElementById('info');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <header className="sticky top-0 bg-white shadow-md z-50 no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,13 +55,22 @@ export default function Header({ activeSection }: HeaderProps) {
             ))}
           </nav>
           
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-gray-600 hover:text-black focus:outline-none"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Buttons */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              onClick={handleToolsClick}
+              className="text-gray-600 hover:text-black focus:outline-none px-2 py-1 rounded text-sm font-medium transition-colors"
+              title="Jump to Tools"
+            >
+              <Wrench className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-gray-600 hover:text-black focus:outline-none"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
       
