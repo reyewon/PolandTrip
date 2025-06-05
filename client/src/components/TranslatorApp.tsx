@@ -1,62 +1,108 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeftRight, Camera, Copy, Volume2, Loader2 } from "lucide-react";
+import { ArrowLeftRight, Camera, Copy, Volume2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function TranslatorApp() {
-  const [inputText, setInputText] = useState("");
-  const [outputText, setOutputText] = useState("");
-  const [isEnglishToPolish, setIsEnglishToPolish] = useState(true);
-  const [isTranslating, setIsTranslating] = useState(false);
+  const [englishText, setEnglishText] = useState("");
+  const [polishText, setPolishText] = useState("");
   const { toast } = useToast();
 
-  const translateText = async () => {
-    if (!inputText.trim()) return;
-
-    setIsTranslating(true);
+  // Simple translation dictionary for common phrases
+  const simpleTranslations = {
+    // English to Polish
+    'hello': 'cześć',
+    'thank you': 'dziękuję',
+    'please': 'proszę',
+    'excuse me': 'przepraszam',
+    'how much': 'ile kosztuje',
+    'where is': 'gdzie jest',
+    'yes': 'tak',
+    'no': 'nie',
+    'water': 'woda',
+    'food': 'jedzenie',
+    'toilet': 'toaleta',
+    'help': 'pomoc',
+    'good morning': 'dzień dobry',
+    'good evening': 'dobry wieczór',
+    'goodbye': 'do widzenia',
+    'restaurant': 'restauracja',
+    'hotel': 'hotel',
+    'train': 'pociąg',
+    'bus': 'autobus',
+    'ticket': 'bilet',
+    'coffee': 'kawa',
+    'beer': 'piwo',
+    'menu': 'menu',
+    'bill': 'rachunek',
     
-    try {
-      // Use LibreTranslate API (free and open source)
-      const sourceLang = isEnglishToPolish ? 'en' : 'pl';
-      const targetLang = isEnglishToPolish ? 'pl' : 'en';
-      
-      const response = await fetch('https://libretranslate.de/translate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          q: inputText,
-          source: sourceLang,
-          target: targetLang,
-          format: 'text'
-        })
-      });
-      
-      if (!response.ok) {
-        throw new Error('Translation failed');
-      }
-      
-      const data = await response.json();
-      setOutputText(data.translatedText || '');
-    } catch (error) {
-      console.error('Translation error:', error);
-      toast({
-        title: "Translation Error",
-        description: "Unable to translate text. Please check your internet connection or try again later.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsTranslating(false);
-    }
+    // Polish to English  
+    'cześć': 'hello',
+    'dziękuję': 'thank you',
+    'proszę': 'please',
+    'przepraszam': 'excuse me',
+    'ile kosztuje': 'how much',
+    'gdzie jest': 'where is',
+    'tak': 'yes',
+    'nie': 'no',
+    'woda': 'water',
+    'jedzenie': 'food',
+    'toaleta': 'toilet',
+    'pomoc': 'help',
+    'dzień dobry': 'good morning',
+    'dobry wieczór': 'good evening',
+    'do widzenia': 'goodbye',
+    'restauracja': 'restaurant',
+    'hotel': 'hotel',
+    'pociąg': 'train',
+    'autobus': 'bus',
+    'bilet': 'ticket',
+    'kawa': 'coffee',
+    'piwo': 'beer',
+    'menu': 'menu',
+    'rachunek': 'bill'
   };
 
+  const translateText = useCallback((text: string, fromLang: 'en' | 'pl'): string => {
+    if (!text.trim()) return '';
+
+    const lowerText = text.toLowerCase().trim();
+    const translation = simpleTranslations[lowerText as keyof typeof simpleTranslations];
+    
+    if (translation) {
+      return translation;
+    }
+    
+    return text; // Return original text if no translation found
+  }, []);
+
+  const handleEnglishChange = useCallback((value: string) => {
+    setEnglishText(value);
+    if (value.trim()) {
+      const translated = translateText(value, 'en');
+      setPolishText(translated);
+    } else {
+      setPolishText('');
+    }
+  }, [translateText]);
+
+  const handlePolishChange = useCallback((value: string) => {
+    setPolishText(value);
+    if (value.trim()) {
+      const translated = translateText(value, 'pl');
+      setEnglishText(translated);
+    } else {
+      setEnglishText('');
+    }
+  }, [translateText]);
+
   const swapLanguages = () => {
-    setIsEnglishToPolish(!isEnglishToPolish);
-    setInputText(outputText);
-    setOutputText(inputText);
+    const tempEnglish = englishText;
+    const tempPolish = polishText;
+    setEnglishText(tempPolish);
+    setPolishText(tempEnglish);
   };
 
   const copyToClipboard = (text: string) => {
@@ -76,18 +122,12 @@ export default function TranslatorApp() {
   };
 
   const openGoogleLens = () => {
-    // Try to open Google Lens app on Android
-    const lensUrl = 'google-lens://';
-    const fallbackUrl = 'https://lens.google.com/';
-    
-    // First try to open the app
-    window.location.href = lensUrl;
-    
-    // Fallback to web version after a delay
-    setTimeout(() => {
-      window.open(fallbackUrl, '_blank');
-    }, 1000);
+    // Try to open Google Lens app directly on mobile
+    window.location.href = 'googleapp://lens/';
   };
+
+  // Check if device is mobile
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
   return (
     <Card>
@@ -100,9 +140,7 @@ export default function TranslatorApp() {
       <CardContent className="space-y-4">
         {/* Language Direction */}
         <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-          <span className="font-medium text-sm">
-            {isEnglishToPolish ? 'English' : 'Polish'}
-          </span>
+          <span className="font-medium text-sm">English</span>
           <Button
             variant="outline"
             size="sm"
@@ -111,23 +149,19 @@ export default function TranslatorApp() {
           >
             <ArrowLeftRight className="w-4 h-4" />
           </Button>
-          <span className="font-medium text-sm">
-            {isEnglishToPolish ? 'Polish' : 'English'}
-          </span>
+          <span className="font-medium text-sm">Polish</span>
         </div>
 
-        {/* Input Text */}
+        {/* English Text */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium">
-              {isEnglishToPolish ? 'English' : 'Polish'}
-            </label>
-            {inputText && (
+            <label className="text-sm font-medium">English</label>
+            {englishText && (
               <div className="flex gap-1">
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => speakText(inputText, isEnglishToPolish ? 'en' : 'pl')}
+                  onClick={() => speakText(englishText, 'en')}
                   className="h-6 w-6 p-0"
                 >
                   <Volume2 className="w-3 h-3" />
@@ -135,7 +169,7 @@ export default function TranslatorApp() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => copyToClipboard(inputText)}
+                  onClick={() => copyToClipboard(englishText)}
                   className="h-6 w-6 p-0"
                 >
                   <Copy className="w-3 h-3" />
@@ -144,41 +178,23 @@ export default function TranslatorApp() {
             )}
           </div>
           <Textarea
-            placeholder={`Type in ${isEnglishToPolish ? 'English' : 'Polish'}...`}
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
+            placeholder="Type in English..."
+            value={englishText}
+            onChange={(e) => handleEnglishChange(e.target.value)}
             className="min-h-[80px]"
           />
         </div>
 
-        {/* Translate Button */}
-        <Button 
-          onClick={translateText} 
-          disabled={!inputText.trim() || isTranslating}
-          className="w-full"
-        >
-          {isTranslating ? (
-            <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Translating...
-            </>
-          ) : (
-            'Translate'
-          )}
-        </Button>
-
-        {/* Output Text */}
-        {outputText && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-sm font-medium">
-                {isEnglishToPolish ? 'Polish' : 'English'}
-              </label>
+        {/* Polish Text */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">Polish</label>
+            {polishText && (
               <div className="flex gap-1">
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => speakText(outputText, isEnglishToPolish ? 'pl' : 'en')}
+                  onClick={() => speakText(polishText, 'pl')}
                   className="h-6 w-6 p-0"
                 >
                   <Volume2 className="w-3 h-3" />
@@ -186,34 +202,42 @@ export default function TranslatorApp() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => copyToClipboard(outputText)}
+                  onClick={() => copyToClipboard(polishText)}
                   className="h-6 w-6 p-0"
                 >
                   <Copy className="w-3 h-3" />
                 </Button>
               </div>
-            </div>
-            <Textarea
-              value={outputText}
-              readOnly
-              className="min-h-[80px] bg-gray-50"
-            />
+            )}
+          </div>
+          <Textarea
+            placeholder="Wpisz po polsku..."
+            value={polishText}
+            onChange={(e) => handlePolishChange(e.target.value)}
+            className="min-h-[80px]"
+          />
+        </div>
+
+        {/* Google Lens Button - Mobile Only */}
+        {isMobile && (
+          <div className="pt-2 border-t">
+            <Button
+              onClick={openGoogleLens}
+              variant="outline"
+              className="w-full"
+            >
+              <Camera className="w-4 h-4 mr-2" />
+              Open Google Lens for Visual Translation
+            </Button>
+            <p className="text-xs text-gray-500 mt-1 text-center">
+              Point your camera at text to translate menus, signs, and more
+            </p>
           </div>
         )}
 
-        {/* Google Lens Button */}
-        <div className="pt-2 border-t">
-          <Button
-            onClick={openGoogleLens}
-            variant="outline"
-            className="w-full"
-          >
-            <Camera className="w-4 h-4 mr-2" />
-            Open Google Lens for Visual Translation
-          </Button>
-          <p className="text-xs text-gray-500 mt-1 text-center">
-            Point your camera at text to translate menus, signs, and more
-          </p>
+        {/* Translation Note */}
+        <div className="text-xs text-gray-500 bg-gray-50 p-2 rounded">
+          Works best with common words and phrases. For complex text, use Google Lens or an external translation app.
         </div>
       </CardContent>
     </Card>
