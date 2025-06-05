@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CurrencyConverter from "./CurrencyConverter";
-import LanguageHelper from "./LanguageHelper";
+import TranslatorApp from "./TranslatorApp";
 import ExpenseTracker from "./ExpenseTracker";
 import EmergencyContacts from "./EmergencyContacts";
 import PackingChecklist from "./PackingChecklist";
@@ -21,11 +21,11 @@ import {
 } from "lucide-react";
 
 export default function Sidebar() {
-  const [activeTab, setActiveTab] = useState("essentials");
+  const [activeTab, setActiveTab] = useState("tools");
 
   const tabs = [
-    { id: "essentials", name: "Essentials", icon: Home },
     { id: "tools", name: "Tools", icon: Calculator },
+    { id: "essentials", name: "Essentials", icon: Home },
     { id: "travel", name: "Travel", icon: Plane },
     { id: "explore", name: "Explore", icon: Camera }
   ];
@@ -96,7 +96,7 @@ export default function Sidebar() {
             <>
               <CurrencyConverter />
               <ExpenseTracker />
-              <LanguageHelper />
+              <TranslatorApp />
             </>
           )}
 
