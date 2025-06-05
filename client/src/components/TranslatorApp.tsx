@@ -29,14 +29,22 @@ export default function TranslatorApp() {
     'good evening': 'dobry wieczór',
     'goodbye': 'do widzenia',
     'restaurant': 'restauracja',
-    'hotel': 'hotel',
+    'hotel_en': 'hotel',
     'train': 'pociąg',
     'bus': 'autobus',
     'ticket': 'bilet',
     'coffee': 'kawa',
     'beer': 'piwo',
-    'menu': 'menu',
+    'menu_en': 'menu',
     'bill': 'rachunek',
+    'lemon': 'cytryna',
+    'kite': 'latawiec',
+    'apple': 'jabłko',
+    'book': 'książka',
+    'car': 'samochód',
+    'house': 'dom',
+    'cat': 'kot',
+    'dog': 'pies',
     
     // Polish to English  
     'cześć': 'hello',
@@ -62,27 +70,65 @@ export default function TranslatorApp() {
     'kawa': 'coffee',
     'piwo': 'beer',
     'menu': 'menu',
-    'rachunek': 'bill'
+    'rachunek': 'bill',
+    'cytryna': 'lemon',
+    'latawiec': 'kite',
+    'jabłko': 'apple',
+    'książka': 'book',
+    'samochód': 'car',
+    'dom': 'house',
+    'kot': 'cat',
+    'pies': 'dog'
   };
 
-  const translateText = useCallback((text: string, fromLang: 'en' | 'pl'): string => {
+  const translateText = useCallback(async (text: string, fromLang: 'en' | 'pl'): Promise<string> => {
     if (!text.trim()) return '';
 
+    // First try simple translations for common words
     const lowerText = text.toLowerCase().trim();
-    const translation = simpleTranslations[lowerText as keyof typeof simpleTranslations];
+    const simpleTranslation = simpleTranslations[lowerText as keyof typeof simpleTranslations];
     
-    if (translation) {
-      return translation;
+    if (simpleTranslation) {
+      return simpleTranslation;
     }
-    
-    return text; // Return original text if no translation found
+
+    // Use Google Translate API for more complex translations
+    try {
+      const targetLang = fromLang === 'en' ? 'pl' : 'en';
+      const apiKey = 'AIzaSyDbslFWVHP3f8D42vJ5Uh1RwBJk13FRaes';
+      
+      const response = await fetch(`https://translation.googleapis.com/language/translate/v2?key=${apiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          q: text,
+          source: fromLang,
+          target: targetLang,
+          format: 'text'
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Translation API failed');
+      }
+
+      const data = await response.json();
+      return data.data.translations[0].translatedText || text;
+    } catch (error) {
+      console.error('Translation error:', error);
+      // Fallback to original text if API fails
+      return text;
+    }
   }, []);
 
   const handleEnglishChange = useCallback((value: string) => {
     setEnglishText(value);
     if (value.trim()) {
-      const translated = translateText(value, 'en');
-      setPolishText(translated);
+      translateText(value, 'en').then(translated => {
+        setPolishText(translated);
+      });
     } else {
       setPolishText('');
     }
@@ -91,8 +137,9 @@ export default function TranslatorApp() {
   const handlePolishChange = useCallback((value: string) => {
     setPolishText(value);
     if (value.trim()) {
-      const translated = translateText(value, 'pl');
-      setEnglishText(translated);
+      translateText(value, 'pl').then(translated => {
+        setEnglishText(translated);
+      });
     } else {
       setEnglishText('');
     }
@@ -122,8 +169,21 @@ export default function TranslatorApp() {
   };
 
   const openGoogleLens = () => {
-    // Try to open Google Lens app directly on mobile
-    window.location.href = 'googleapp://lens/';
+    // Try multiple methods to open Google Lens on Android
+    const androidIntent = 'intent://lens/#Intent;scheme=googleapp;package=com.google.ar.lens;end';
+    const lensDeepLink = 'googleapp://lens/';
+    
+    // Create invisible iframe to attempt app launch
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = androidIntent;
+    document.body.appendChild(iframe);
+    
+    // Fallback attempt after brief delay
+    setTimeout(() => {
+      window.location.href = lensDeepLink;
+      document.body.removeChild(iframe);
+    }, 500);
   };
 
   // Check if device is mobile
